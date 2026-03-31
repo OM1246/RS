@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Course Recommender</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i> Knowledgent AI
+            </div>
+            <p class="subtitle">Personalized Course Recommendations Based on Knowledge & Constraints</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Sidebar / Form -->
+            <section class="filter-section glass-panel">
+                <h2><i class="fa-solid fa-sliders"></i> Your Profile</h2>
+                <form id="recommendation-form">
+                    
+                    <div class="input-group">
+                        <label for="skill_level"><i class="fa-solid fa-layer-group"></i> Skill Level</label>
+                        <select id="skill_level" name="skill_level" required>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="domain"><i class="fa-solid fa-code"></i> Interest / Domain</label>
+                        <select id="domain" name="domain" required>
+                            <option value="AI">Artificial Intelligence</option>
+                            <option value="Machine Learning">Machine Learning</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Blockchain">Blockchain</option>
+                            <option value="Software Engineering">Software Engineering</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="goal"><i class="fa-solid fa-bullseye"></i> Primary Goal</label>
+                        <select id="goal" name="goal" required>
+                            <option value="Job">Get a Job</option>
+                            <option value="Internship">Land an Internship</option>
+                            <option value="Skill Improvement">Skill Improvement</option>
+                            <option value="Project Building">Build a Project</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="time_availability"><i class="fa-regular fa-clock"></i> Time Availability</label>
+                        <select id="time_availability" name="time_availability">
+                            <option value="Low">Low (< 5 hrs/week)</option>
+                            <option value="Medium" selected>Medium (5-10 hrs/week)</option>
+                            <option value="High">High (> 10 hrs/week)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="budget"><i class="fa-solid fa-wallet"></i> Budget</label>
+                        <select id="budget" name="budget" required>
+                            <option value="Any">No Preference (Any)</option>
+                            <option value="Free">Strictly Free</option>
+                            <option value="Paid">Premium / Paid OK</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submit-btn">
+                        <span>Get Recommendations</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <div class="loader" id="btn-loader" style="display: none;"></div>
+                    </button>
+                    
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <!-- Hero State (Before Search) -->
+                <div class="hero-state" id="hero-state">
+                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/online-learning-4487776-3738450.png" alt="Learning Graphic">
+                    <h3>Ready to find the perfect course?</h3>
+                    <p>Enter your profile details on the left, and our constraint-based engine will calculate the optimal recommendations for you.</p>
+                </div>
+
+                <!-- Results Header -->
+                <div class="results-header" id="results-header" style="display: none;">
+                    <h2>Top Recommendations</h2>
+                    <span class="badge badge-success" id="count-badge">Found 0 courses</span>
+                </div>
+
+                <!-- Cards Container -->
+                <div class="cards-container" id="cards-container">
+                    <!-- Cards will be dynamically injected here... -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

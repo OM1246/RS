@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.idea/
+.vscode/
+
+# Ignore test and temporary files
+download_and_preview.py
+dump_info.py
+dataset_info.json
+test_api.py
